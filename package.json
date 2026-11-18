@@ -5,10 +5,8 @@
   "type": "module",
   "packageManager": "pnpm@11.19.0",
   "scripts": {
-    "predev": "node scripts/copy-cad-workers.mjs",
-    "dev": "vite",
-    "prebuild": "node scripts/copy-cad-workers.mjs",
-    "build": "vite build && node scripts/sync-pages-root.mjs",
+    "dev": "node scripts/copy-cad-workers.mjs && vite",
+    "build": "node scripts/copy-cad-workers.mjs && vite build",
     "preview": "vite preview"
   },
   "dependencies": {

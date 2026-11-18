@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useCallback, useState } from 'react';
 import {
   ArrowUpRight,
   Award,
@@ -157,6 +157,8 @@ function BlueprintVisual() {
 
 function App() {
   const [activeSample, setActiveSample] = useState(null);
+  const openSample = (id, trigger) => setActiveSample({ id, trigger });
+  const closeSample = useCallback(() => setActiveSample(null), []);
 
   return (
     <main>
@@ -224,7 +226,7 @@ function App() {
         </div>
       </section>
 
-      <CvSection onOpen={setActiveSample} />
+      <CvSection onOpen={openSample} />
 
       <section className="section-block" id="projects">
         <div className="section-heading split-heading">
@@ -261,8 +263,8 @@ function App() {
 
       <WorkSamples
         activeSample={activeSample}
-        onOpen={setActiveSample}
-        onClose={() => setActiveSample(null)}
+        onOpen={openSample}
+        onClose={closeSample}
       />
 
       <section className="section-block credential-band" id="credentials">

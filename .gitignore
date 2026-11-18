@@ -1,0 +1,32 @@
+# Dependencies and local package manager files
+node_modules/
+/package-lock.json
+.pnpm-store/
+
+# Local build output and caches
+/dist/
+/public/cad/
+.vite/
+/coverage/
+/cypress/screenshots/
+/cypress/videos/
+/cypress/downloads/
+
+# Local environment settings
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.local
+
+# Package manager logs and OS metadata
+npm-debug.log*
+pnpm-debug.log*
+.pnpm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vs/
+*.vsidx

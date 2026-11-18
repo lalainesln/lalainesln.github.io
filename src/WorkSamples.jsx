@@ -100,7 +100,7 @@ export function CvSection({ onOpen }) {
           <p>{resume.detail}</p>
         </div>
         <div className="sample-actions">
-          <button type="button" className="button button-primary" onClick={() => onOpen(resume.id)}>
+          <button type="button" className="button button-primary" onClick={(event) => onOpen(resume.id, event.currentTarget)}>
             View CV
           </button>
           <a className="button button-secondary" href={resume.href} download={resume.fileName}>
@@ -116,12 +116,14 @@ export function CvSection({ onOpen }) {
 export function WorkSamples({ activeSample, onOpen, onClose }) {
   const titleId = useId();
   const closeRef = useRef(null);
-  const sample = activeSample === resume.id ? resume : samples.find((item) => item.id === activeSample);
+  const sampleId = activeSample?.id;
+  const trigger = activeSample?.trigger;
+  const sample = sampleId === resume.id ? resume : samples.find((item) => item.id === sampleId);
 
   useEffect(() => {
     if (!sample) return undefined;
 
-    document.querySelector('.viewer-dialog')?.focus();
+    closeRef.current?.focus();
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
 
@@ -133,8 +135,9 @@ export function WorkSamples({ activeSample, onOpen, onClose }) {
     return () => {
       document.body.style.overflow = previousOverflow;
       window.removeEventListener('keydown', onKeyDown);
+      trigger?.focus({ preventScroll: true });
     };
-  }, [onClose, sample]);
+  }, [onClose, sample, trigger]);
 
   return (
     <>
@@ -162,7 +165,7 @@ export function WorkSamples({ activeSample, onOpen, onClose }) {
               <h3>{item.title}</h3>
               <p>{item.detail}</p>
               <div className="sample-actions">
-                <button type="button" className="button button-primary" onClick={() => onOpen(item.id)}>
+                <button type="button" className="button button-primary" onClick={(event) => onOpen(item.id, event.currentTarget)}>
                   {item.kind === 'rvt' ? 'About this model' : 'View'}
                 </button>
                 <a className="button button-secondary" href={item.href} download={item.fileName}>

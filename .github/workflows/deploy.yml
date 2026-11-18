@@ -42,7 +42,20 @@ jobs:
       - name: Verify Pages artifact
         run: |
           test -f dist/index.html
-          ! grep -q '/src/main.jsx' dist/index.html
+          if grep -q '/src/main.jsx' dist/index.html; then
+            echo 'Pages artifact references the Vite source entry point.'
+            exit 1
+          fi
+          test -s dist/social-preview.png
+          test -s dist/favicon.png
+
+      - name: Run portfolio smoke tests
+        run: |
+          pnpm preview --host 127.0.0.1 --port 4173 --strictPort &
+          preview_pid=$!
+          trap 'kill "$preview_pid" 2>/dev/null || true' EXIT
+          curl --fail --silent --show-error --retry 10 --retry-connrefused --retry-delay 1 http://127.0.0.1:4173/ -o /dev/null
+          npm exec --yes --package=cypress@15.14.0 -- cypress run --browser chrome
 
       - name: Configure Pages
         uses: actions/configure-pages@v6

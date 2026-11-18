@@ -15,7 +15,15 @@ pnpm dev
 pnpm build
 ```
 
-The build produces `dist` for GitHub Actions deployment and also syncs the compiled `index.html` and `assets` folder to the repository root. That keeps the site working even if GitHub Pages is still configured as **Deploy from a branch > main / root**.
+The build produces the GitHub Pages artifact in `dist/`.
+
+## Browser smoke tests
+
+After building, start the production preview with `pnpm preview --host 127.0.0.1 --port 4173 --strictPort`. In a second terminal, run:
+
+```bash
+npm exec --yes --package=cypress@15.14.0 -- cypress run --browser chrome
+```
 
 ## Publish to GitHub Pages
 
@@ -23,8 +31,8 @@ This repository includes a GitHub Actions workflow at `.github/workflows/deploy.
 
 1. Push to the `main` branch.
 2. In GitHub, open **Settings > Pages**.
-3. Set **Build and deployment > Source** to **GitHub Actions**. If it is set to **Deploy from a branch**, GitHub Pages will serve the Vite source `index.html` and the browser will reject `/src/main.jsx`.
-4. The workflow builds the Vite app and publishes `dist`.
+3. Set **Build and deployment > Source** to **GitHub Actions**.
+4. The workflow builds the Vite app, runs the browser smoke tests, and publishes `dist/`.
 
 For a custom LinkedIn button, set `linkedinUrl` in `src/App.jsx`.
 

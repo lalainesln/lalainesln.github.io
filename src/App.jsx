@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import {
   ArrowUpRight,
   Award,
@@ -182,6 +182,11 @@ function App() {
   const [activeSample, setActiveSample] = useState(null);
   const openSample = (id, trigger) => setActiveSample({ id, trigger });
   const closeSample = useCallback(() => setActiveSample(null), []);
+
+  useEffect(() => {
+    const sectionId = window.location.hash.slice(1);
+    document.getElementById(sectionId)?.scrollIntoView({ behavior: 'instant' });
+  }, []);
 
   return (
     <main>

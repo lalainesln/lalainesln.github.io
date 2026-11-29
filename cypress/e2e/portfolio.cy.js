@@ -38,4 +38,16 @@ describe('Portfolio', () => {
     });
     cy.get('@opener').should('be.focused');
   });
+
+  it('loads a preview image for every drawing and model', () => {
+    cy.visit('/#drawings');
+    cy.get('#drawings').should(($section) => {
+      expect(Math.abs($section[0].getBoundingClientRect().top)).to.be.lessThan(2);
+    });
+    cy.get('#drawings .sample-preview img').should('have.length', 4).each(($image) => {
+      cy.wrap($image).scrollIntoView().should(($preview) => {
+        expect($preview[0].naturalWidth, $preview.attr('src')).to.be.greaterThan(0);
+      });
+    });
+  });
 });

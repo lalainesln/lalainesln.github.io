@@ -22,6 +22,8 @@ const samples = [
     format: 'PDF',
     title: 'Multi-storey floor plans',
     detail: 'Ground floor through the fifth-to-eighth floor plates, with Czar Cayolette Asgar.',
+    preview: 'multi-storey-floor-plans.webp',
+    previewAlt: 'Ground-floor plan with room layouts and structural grid lines.',
     href: '/documents/asgar-solano-floor-plans.pdf',
     fileName: 'asgar-solano-floor-plans.pdf',
     icon: FileText,
@@ -32,6 +34,8 @@ const samples = [
     format: 'PDF',
     title: 'Two-storey residency',
     detail: 'Site plan, floor plans, and window schedule for the midterm design set.',
+    preview: 'two-storey-residency.webp',
+    previewAlt: 'Perspective drawing of a two-storey house alongside its site plan and vicinity map.',
     href: '/documents/midterm-design.pdf',
     fileName: 'midterm-design.pdf',
     icon: FileText,
@@ -42,6 +46,8 @@ const samples = [
     format: 'DWG',
     title: 'Midterm drawing compilation',
     detail: 'AutoCAD 2018 drawing, opened in the browser with a LibreDWG viewer.',
+    preview: 'midterm-drawing-compilation.webp',
+    previewAlt: 'Embedded AutoCAD thumbnail showing the compiled drawing sheets.',
     href: '/drawings/midterm-compilation.dwg',
     fileName: 'midterm-compilation.dwg',
     icon: DraftingCompass,
@@ -52,6 +58,8 @@ const samples = [
     format: 'RVT',
     title: 'Final Revit model',
     detail: 'Revit 2023 structural model. Browsers cannot read RVT, so this one is a download for Revit.',
+    preview: 'final-revit-model.webp',
+    previewAlt: 'Embedded Revit thumbnail of the structural model.',
     href: '/models/final-model.rvt',
     fileName: 'final-model.rvt',
     icon: Box,
@@ -158,6 +166,14 @@ export function WorkSamples({ activeSample, onOpen, onClose }) {
           const Icon = item.icon;
           return (
             <article className="sample-card" key={item.id}>
+              <div className="sample-preview">
+                <img
+                  src={`/drawing-previews/${item.preview}`}
+                  alt={item.previewAlt}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
               <div className="sample-topline">
                 <span>{item.format}</span>
                 <Icon size={18} aria-hidden="true" />

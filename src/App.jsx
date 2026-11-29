@@ -40,6 +40,29 @@ const credentials = [
   },
 ];
 
+const siteWork = [
+  {
+    area: 'Trade coordination',
+    title: 'Air-conditioning testing before ceiling closure',
+    context:
+      'The air-conditioning unit needed testing before the fit-out contractor closed the ceiling.',
+    contribution:
+      'Lalaine raised the issue with the mechanical engineer, asked the mechanical contractor for a target testing date, and pushed back ceiling board-up to allow time for testing.',
+  },
+  {
+    area: 'Design coordination',
+    title: 'Reconciling drawings with site conditions',
+    contribution:
+      'When a design did not fit site conditions, Lalaine walked the area with the designer and fit-out contractor. She gathered input from other trades for revisions that required client approval.',
+  },
+  {
+    area: 'Procurement follow-up',
+    title: 'Tracking pending purchase orders',
+    contribution:
+      'Lalaine combined purchase requests, status updates, and cost evaluations in a shared spreadsheet and wrote to procurement to follow up on pending orders.',
+  },
+];
+
 const projects = [
   {
     name: 'Narra Palm Resort and Villas',
@@ -168,8 +191,8 @@ function App() {
             LAS
           </a>
           <div className="nav-links">
-            <a href="#cv">CV</a>
             <a href="#projects">Projects</a>
+            <a href="#cv">CV</a>
             <a href="#drawings">Drawings</a>
             <a href="#credentials">Credentials</a>
             <a href="#contact">Contact</a>
@@ -183,8 +206,11 @@ function App() {
             <p className="hero-title">{portfolio.title}</p>
             <p className="hero-summary">{portfolio.summary}</p>
 
-            <div className="hero-actions" aria-label="Contact actions">
-              <a className="button button-primary" href={`mailto:${portfolio.email}`}>
+            <div className="hero-actions">
+              <a className="button button-primary" href="#projects">
+                View site work
+              </a>
+              <a className="button button-secondary" href={`mailto:${portfolio.email}`}>
                 <Mail size={18} aria-hidden="true" />
                 Email
               </a>
@@ -204,6 +230,43 @@ function App() {
           <StatCard value="PRC" label="Licensed civil engineer" />
           <StatCard value="4" label="Highlighted project assignments" />
           <StatCard value="ISO 9001" label="Document control exposure" />
+        </div>
+      </section>
+
+      <section className="section-block" id="projects">
+        <div className="section-heading">
+          <h2>Selected site work</h2>
+        </div>
+        <div className="project-grid">
+          {siteWork.map(({ area, title, context, contribution }) => (
+            <article className="project-card site-work-card" key={title}>
+              <p className="project-topline">{area}</p>
+              <h3>{title}</h3>
+              {context && <p className="project-location">{context}</p>}
+              <p className="project-focus">{contribution}</p>
+            </article>
+          ))}
+        </div>
+
+        <h3 className="project-assignments-heading">Project assignments</h3>
+        <div className="project-grid">
+          {projects.map((project) => (
+            <article className="project-card" key={project.name}>
+              <div className="project-topline">
+                <span>{project.period}</span>
+                <MapPin size={17} aria-hidden="true" />
+              </div>
+              <h4>{project.name}</h4>
+              <p className="project-location">{project.location}</p>
+              <p className="project-company">{project.company}</p>
+              <p className="project-focus">{project.focus}</p>
+              <ul>
+                {project.highlights.map((highlight) => (
+                  <li key={highlight}>{highlight}</li>
+                ))}
+              </ul>
+            </article>
+          ))}
         </div>
       </section>
 
@@ -227,39 +290,6 @@ function App() {
       </section>
 
       <CvSection onOpen={openSample} />
-
-      <section className="section-block" id="projects">
-        <div className="section-heading split-heading">
-          <div>
-            <p className="eyebrow">Selected Work</p>
-            <h2>Project assignments across resort, residential, villa, and commercial spaces.</h2>
-          </div>
-          <p>
-            Experience spans site supervision, contractor coordination, document control, billing review,
-            inspections, and handover tracking.
-          </p>
-        </div>
-
-        <div className="project-grid">
-          {projects.map((project) => (
-            <article className="project-card" key={project.name}>
-              <div className="project-topline">
-                <span>{project.period}</span>
-                <MapPin size={17} aria-hidden="true" />
-              </div>
-              <h3>{project.name}</h3>
-              <p className="project-location">{project.location}</p>
-              <p className="project-company">{project.company}</p>
-              <p className="project-focus">{project.focus}</p>
-              <ul>
-                {project.highlights.map((highlight) => (
-                  <li key={highlight}>{highlight}</li>
-                ))}
-              </ul>
-            </article>
-          ))}
-        </div>
-      </section>
 
       <WorkSamples
         activeSample={activeSample}

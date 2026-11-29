@@ -418,6 +418,7 @@ h1 {
 .strength-card h3,
 .credential-card h3,
 .project-card h3,
+.project-card h4,
 .timeline-item h3 {
   margin: 18px 0 10px;
   color: var(--paper);
@@ -447,6 +448,34 @@ h1 {
   background: linear-gradient(180deg, rgba(245, 192, 79, 0.075), rgba(255, 255, 255, 0.035));
 }
 
+.site-work-card {
+  min-height: auto;
+}
+
+.site-work-card:first-child {
+  grid-column: 1 / -1;
+  padding: clamp(24px, 4vw, 40px);
+  border-color: rgba(245, 192, 79, 0.35);
+}
+
+.site-work-card p {
+  max-width: 68ch;
+}
+
+.site-work-card .project-topline,
+.site-work-card .project-focus {
+  margin: 0;
+}
+
+.site-work-card .project-location + .project-focus {
+  margin-top: 12px;
+}
+
+.project-assignments-heading {
+  margin: 48px 0 20px;
+  font-size: clamp(1.35rem, 2.6vw, 2rem);
+}
+
 .project-topline {
   display: flex;
   justify-content: space-between;
@@ -456,7 +485,8 @@ h1 {
   font-weight: 800;
 }
 
-.project-card h3 {
+.project-card h3,
+.project-card h4 {
   margin-top: 24px;
   font-size: clamp(1.35rem, 2.6vw, 2rem);
 }
